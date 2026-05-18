@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TI4 Lore Timeline</title>
+    <meta
+      name="description"
+      content="A rough, source-aware Twilight Imperium lore timeline for the official TI4 setting."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <header class="app-header">
+      <nav class="topbar" aria-label="Site">
+        <a class="brand" href="#timeline" aria-label="TI4 Lore Timeline home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>TI4 Lore Timeline</span>
+        </a>
+        <div class="nav-links">
+          <a href="#timeline">Timeline</a>
+          <a href="#factions">Factions</a>
+          <a href="#sources">Sources</a>
+        </div>
+      </nav>
+
+      <section class="command-surface" aria-labelledby="page-title">
+        <div class="headline">
+          <p class="kicker">Custodian Chronicle / rough draft</p>
+          <h1 id="page-title">From gene-sorcerer kings to a galaxy reaching for Mecatol again.</h1>
+          <p>
+            A browsable first pass at Twilight Imperium's long collapse and uneasy recovery, built from
+            the local Guide to the Imperium PDF and official-edition wiki material.
+          </p>
+        </div>
+
+        <aside class="era-panel" aria-label="Timeline summary">
+          <div>
+            <span class="stat-label">Core eras</span>
+            <strong id="era-count">0</strong>
+          </div>
+          <div>
+            <span class="stat-label">Events</span>
+            <strong id="event-count">0</strong>
+          </div>
+          <div>
+            <span class="stat-label">Fan material</span>
+            <strong>Skipped</strong>
+          </div>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="filters-band" aria-label="Timeline controls">
+        <div class="filters">
+          <label class="search-field">
+            <span>Search</span>
+            <input id="search" type="search" placeholder="Mecatol, Mahact, Xxcha..." autocomplete="off" />
+          </label>
+
+          <div class="control-group" aria-label="Era filters">
+            <span>Era</span>
+            <div id="era-filters" class="chips"></div>
+          </div>
+
+          <div class="control-group" aria-label="Faction filters">
+            <span>Faction</span>
+            <select id="faction-filter">
+              <option value="all">All factions</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline" class="timeline-layout" aria-labelledby="timeline-title">
+        <div class="section-heading">
+          <p class="kicker">Galactic record</p>
+          <h2 id="timeline-title">Rough Timeline</h2>
+        </div>
+
+        <div class="timeline-shell">
+          <div id="timeline-track" class="timeline-track" aria-label="Timeline events"></div>
+          <article id="event-detail" class="detail-panel" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <section class="map-band" aria-labelledby="map-title">
+        <div class="section-heading">
+          <p class="kicker">Pressure points</p>
+          <h2 id="map-title">Imperial Fault Lines</h2>
+        </div>
+        <div class="map-grid">
+          <canvas id="galaxy-map" width="880" height="520" aria-label="Stylized galactic map"></canvas>
+          <div id="map-notes" class="map-notes"></div>
+        </div>
+      </section>
+
+      <section id="factions" class="faction-band" aria-labelledby="factions-title">
+        <div class="section-heading">
+          <p class="kicker">Faction threads</p>
+          <h2 id="factions-title">Who Pulls the Timeline Forward</h2>
+        </div>
+        <div id="faction-grid" class="faction-grid"></div>
+      </section>
+
+      <section class="fragments-band" aria-labelledby="fragments-title">
+        <div class="section-heading">
+          <p class="kicker">Action-card echoes</p>
+          <h2 id="fragments-title">Small Scenes, Big History</h2>
+        </div>
+        <div id="fragment-grid" class="fragment-grid"></div>
+      </section>
+
+      <section id="sources" class="sources-band" aria-labelledby="sources-title">
+        <div class="section-heading">
+          <p class="kicker">Research trail</p>
+          <h2 id="sources-title">Sources</h2>
+        </div>
+        <div class="sources-list">
+          <a href="guide_to_the_imperium_10_web.pdf">Guide to the Imperium PDF</a>
+          <a href="https://twilight-imperium.fandom.com/wiki/History_of_the_Galaxy_(Lore)">History of the Galaxy</a>
+          <a href="https://twilight-imperium.fandom.com/wiki/Lore">Twilight Imperium Lore Index</a>
+          <a href="https://twilight-imperium.fandom.com/wiki/Action_Cards">Action Cards</a>
+        </div>
+        <p class="source-note">
+          Fan-project material such as Discordant Stars and Blue Reverie is intentionally left out of this
+          version. The entries are paraphrased notes, not a replacement for the source text.
+        </p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

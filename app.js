@@ -270,7 +270,7 @@ const events = [
     detail:
       "The central question is no longer whether someone can seize the throne. It is whether any power can survive what taking it means.",
     factions: ["All Great Races", "Winnaran Custodians"],
-    sourceIds: ["guide", "history", "lore", "action"],
+    sourceIds: ["guide", "history", "lore"],
     map: ["Mecatol Rex"],
   },
 ];
@@ -325,33 +325,52 @@ const factions = [
 
 const fragments = [
   {
+    code: "AC-BASE-001",
     title: "Ancient Burial Sites",
     accent: "#9d8ee6",
-    text: "The card's flavor points at exterminated peoples and buried images: a tiny archaeological echo of empire's missing victims.",
+    excerpt: "The images depicted a race that Rin had never seen before. Curious.",
+    text: "An archaeological fragment about exterminated peoples and buried images: a tiny echo of empire's missing victims.",
   },
   {
+    code: "AC-BASE-004",
     title: "Confusing Legal Text",
     accent: "#e4b45f",
+    excerpt: "",
     text: "Council procedure becomes a weapon, matching the late-imperial mood where legitimacy is argued as fiercely as territory.",
   },
   {
+    code: "AC-BASE-005",
     title: "Bunker",
     accent: "#d66b5f",
-    text: "Its invasion scene keeps the wars grounded at civilian scale, far below the grand language of fleets and thrones.",
+    excerpt: "",
+    text: "The invasion scene keeps the wars grounded at civilian scale, far below the grand language of fleets and thrones.",
   },
   {
+    code: "AC-BASE-010",
     title: "Direct Hit",
     accent: "#62b4d9",
+    excerpt: "",
     text: "A ship duel becomes narrative texture for the Twilight Wars: advanced fleets, brief openings, catastrophic endings.",
   },
   {
+    code: "AC-BASE-012",
     title: "Diplomacy Rider",
     accent: "#75b66b",
+    excerpt: "",
     text: "The agenda phase cards are full of senators, predictions, and leverage, which fits a galaxy trying to legislate over wreckage.",
   },
   {
+    code: "AC-CODEX-001",
+    title: "Blitz",
+    accent: "#b96951",
+    excerpt: "T-these weren't meant to be used like this.",
+    text: "A field improvisation record: reckless ordnance, desperate pilots, and the gap between design intent and battlefield survival.",
+  },
+  {
+    code: "AC-POK-001",
     title: "Archaeological Expedition",
     accent: "#c8a36e",
+    excerpt: "",
     text: "Later expansion flavor keeps returning to tombs, relics, and old codices: the present keeps digging up the past.",
   },
 ];
@@ -496,9 +515,15 @@ function renderFragments() {
     .map(
       (fragment) => `
         <article class="fragment-card" style="--accent:${fragment.accent}">
+          <span class="archive-code">${fragment.code}</span>
           <h3>${fragment.title}</h3>
+          ${
+            fragment.excerpt
+              ? `<blockquote>${fragment.excerpt}</blockquote>`
+              : `<div class="quote-placeholder">Exact flavor text slot ready for local/owned card text.</div>`
+          }
           <p>${fragment.text}</p>
-          <span class="tag">Action card flavor</span>
+          <a class="tag source-tag" href="${SOURCES.action.url}">Action card lore snippet</a>
         </article>
       `,
     )
@@ -514,15 +539,25 @@ function drawMap() {
   const highlighted = new Set(selected.map);
 
   ctx.clearRect(0, 0, width, height);
-  const gradient = ctx.createRadialGradient(width * 0.52, height * 0.5, 30, width * 0.5, height * 0.5, width * 0.72);
-  gradient.addColorStop(0, "rgba(228, 180, 95, 0.14)");
-  gradient.addColorStop(0.45, "rgba(98, 180, 217, 0.08)");
-  gradient.addColorStop(1, "rgba(7, 9, 13, 0.96)");
-  ctx.fillStyle = gradient;
+  ctx.fillStyle = "rgba(10, 11, 9, 0.98)";
   ctx.fillRect(0, 0, width, height);
 
-  ctx.strokeStyle = "rgba(242, 239, 229, 0.08)";
+  ctx.strokeStyle = "rgba(217, 168, 76, 0.08)";
   ctx.lineWidth = 1;
+  for (let x = 40; x < width; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+    ctx.stroke();
+  }
+  for (let y = 40; y < height; y += 40) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = "rgba(217, 168, 76, 0.16)";
   for (let ring = 1; ring < 5; ring += 1) {
     ctx.beginPath();
     ctx.ellipse(width * 0.51, height * 0.5, ring * 86, ring * 45, -0.18, 0, Math.PI * 2);

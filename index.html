@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TI4 Lore Timeline</title>
+    <title>Lazax Archive / TI4 Lore Timeline</title>
     <meta
       name="description"
       content="A rough, source-aware Twilight Imperium lore timeline for the official TI4 setting."
@@ -16,10 +16,11 @@
       <nav class="topbar" aria-label="Site">
         <a class="brand" href="#timeline" aria-label="TI4 Lore Timeline home">
           <span class="brand-mark" aria-hidden="true"></span>
-          <span>TI4 Lore Timeline</span>
+          <span>Lazax Archive</span>
         </a>
         <div class="nav-links">
           <a href="#timeline">Timeline</a>
+          <a href="#snippets">Snippets</a>
           <a href="#factions">Factions</a>
           <a href="#sources">Sources</a>
         </div>
@@ -27,11 +28,11 @@
 
       <section class="command-surface" aria-labelledby="page-title">
         <div class="headline">
-          <p class="kicker">Custodian Chronicle / rough draft</p>
-          <h1 id="page-title">From gene-sorcerer kings to a galaxy reaching for Mecatol again.</h1>
+          <p class="kicker">Archive Node MR-00 / Custodian access</p>
+          <h1 id="page-title">Imperial memory, indexed from the ashes.</h1>
           <p>
-            A browsable first pass at Twilight Imperium's long collapse and uneasy recovery, built from
-            the local Guide to the Imperium PDF and official-edition wiki material.
+            A Lazax-style data archive for Twilight Imperium's long collapse and uneasy recovery,
+            built from the local Guide to the Imperium PDF and official-edition wiki material.
           </p>
         </div>
 
@@ -47,6 +48,10 @@
           <div>
             <span class="stat-label">Fan material</span>
             <strong>Skipped</strong>
+          </div>
+          <div>
+            <span class="stat-label">Archive status</span>
+            <strong>Draft</strong>
           </div>
         </aside>
       </section>
@@ -76,7 +81,7 @@
 
       <section id="timeline" class="timeline-layout" aria-labelledby="timeline-title">
         <div class="section-heading">
-          <p class="kicker">Galactic record</p>
+          <p class="kicker">Chronicle index</p>
           <h2 id="timeline-title">Rough Timeline</h2>
         </div>
 
@@ -88,7 +93,7 @@
 
       <section class="map-band" aria-labelledby="map-title">
         <div class="section-heading">
-          <p class="kicker">Pressure points</p>
+          <p class="kicker">Cartographic plate</p>
           <h2 id="map-title">Imperial Fault Lines</h2>
         </div>
         <div class="map-grid">
@@ -97,25 +102,29 @@
         </div>
       </section>
 
+      <section id="snippets" class="fragments-band" aria-labelledby="fragments-title">
+        <div class="section-heading">
+          <p class="kicker">Detached field records</p>
+          <h2 id="fragments-title">Action Card Lore Snippets</h2>
+          <p class="section-note">
+            These are not timeline events. They are small archival fragments: scene-level lore, council
+            incidents, battlefield moments, and relic traces pulled from action-card flavor.
+          </p>
+        </div>
+        <div id="fragment-grid" class="fragment-grid"></div>
+      </section>
+
       <section id="factions" class="faction-band" aria-labelledby="factions-title">
         <div class="section-heading">
-          <p class="kicker">Faction threads</p>
+          <p class="kicker">Subject files</p>
           <h2 id="factions-title">Who Pulls the Timeline Forward</h2>
         </div>
         <div id="faction-grid" class="faction-grid"></div>
       </section>
 
-      <section class="fragments-band" aria-labelledby="fragments-title">
-        <div class="section-heading">
-          <p class="kicker">Action-card echoes</p>
-          <h2 id="fragments-title">Small Scenes, Big History</h2>
-        </div>
-        <div id="fragment-grid" class="fragment-grid"></div>
-      </section>
-
       <section id="sources" class="sources-band" aria-labelledby="sources-title">
         <div class="section-heading">
-          <p class="kicker">Research trail</p>
+          <p class="kicker">Source register</p>
           <h2 id="sources-title">Sources</h2>
         </div>
         <div class="sources-list">
@@ -126,7 +135,8 @@
         </div>
         <p class="source-note">
           Fan-project material such as Discordant Stars and Blue Reverie is intentionally left out of this
-          version. The entries are paraphrased notes, not a replacement for the source text.
+          version. Timeline entries are paraphrased notes; action-card cards are treated as separate lore
+          fragments, not chronology.
         </p>
       </section>
     </main>
